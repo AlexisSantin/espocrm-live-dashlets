@@ -2308,7 +2308,7 @@ class LiveDashletsActionsView extends BaseDashletView {
         let created;
 
         try {
-            created = await Espo.Ajax.postRequest(entityType, attributes);
+            created = await Espo.Ajax.postRequest(entityType, this.assign(entityType, attributes));
         } catch (xhr) {
             composer.busy = false;
             this.refreshComposer('.live-actions-create-name');
@@ -3005,7 +3005,7 @@ class LiveDashletsActionsView extends BaseDashletView {
 
         const body = {...data, name: this.t('actionLabels', 'followUpName', {name: this.getItemTitle(item)})};
 
-        this.run(item, Espo.Ajax.postRequest(url, body), {
+        this.run(item, Espo.Ajax.postRequest(url, this.assign(url, body)), {
             message,
             undo: created => this.getRemoveCreated('Task', created.id),
             recap: created => ({
@@ -3143,13 +3143,39 @@ class LiveDashletsActionsView extends BaseDashletView {
         return this.utc(new Date(new Date(utcDate.replace(' ', 'T') + 'Z').getTime() + minutes * 60000));
     }
 
+    /**
+     * A new record goes to the user as EspoCRM assigns it: to "Assigned Users" when the entity
+     * has several (an option of the Entity Manager, which then disables "Assigned User"), else to
+     * "Assigned User".
+     *
+     * @private
+     * @param {string} entityType
+     * @param {Object} attributes
+     * @return {Object}
+     */
+    assign(entityType, attributes) {
+        const metadata = this.getMetadata();
+        const multiple = metadata.get(['entityDefs', entityType, 'fields', 'assignedUsers', 'type']) === 'linkMultiple' &&
+            metadata.get(['entityDefs', entityType, 'links', 'assignedUsers', 'entity']) === 'User';
+
+        if (!multiple || !attributes.assignedUserId) {
+            return attributes;
+        }
+
+        const {assignedUserId, assignedUserName, ...rest} = attributes;
+        const user = this.getUser();
+        const name = assignedUserName || (assignedUserId === user.id ? user.get('name') : null);
+
+        return {...rest, assignedUsersIds: [assignedUserId], assignedUsersNames: {[assignedUserId]: name}};
+    }
+
     /** @private */
     async showCreate(entityType, attributes, onSaved) {
         const RecordModal = await Espo.loader.requirePromise('helpers/record-modal');
 
         await new RecordModal().showCreate(this, {
             entityType,
-            attributes,
+            attributes: this.assign(entityType, attributes),
             afterSave: model => {
                 onSaved?.(model);
                 this.load();
@@ -3235,7 +3261,7 @@ class LiveDashletsActionsView extends BaseDashletView {
         const end = this.utc(new Date());
         const user = this.getUser();
 
-        const call = await Espo.Ajax.postRequest('Call', {
+        const call = await Espo.Ajax.postRequest('Call', this.assign('Call', {
             name: this.t('actionLabels', 'callName', {name: item.person?.name || this.getItemTitle(item)}),
             status,
             direction: 'Outbound',
@@ -3247,7 +3273,7 @@ class LiveDashletsActionsView extends BaseDashletView {
             usersIds: [user.id],
             description: text || null,
             ...this.getPeopleAttributes(item),
-        });
+        }));
 
         return {record: {type: 'Call', id: call.id}, undo: this.getRemoveCreated('Call', call.id)};
     }
@@ -3294,7 +3320,7 @@ class LiveDashletsActionsView extends BaseDashletView {
             undoSteps.push(panel.saved.undo);
 
             if (next === 'in3Days' || next === 'in7Days') {
-                const task = await Espo.Ajax.postRequest('Task', this.getTaskAttributes(item, dates[next]));
+                const task = await Espo.Ajax.postRequest('Task', this.assign('Task', this.getTaskAttributes(item, dates[next])));
 
                 followUps.push(this.toFollowUp('Task', task.id, task));
                 undoSteps.unshift(this.getRemoveCreated('Task', task.id));

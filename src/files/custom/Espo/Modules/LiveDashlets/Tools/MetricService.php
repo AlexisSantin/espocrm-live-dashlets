@@ -65,6 +65,7 @@ class MetricService
         private SelectBuilderFactory $selectBuilderFactory,
         private PeriodResolver $periodResolver,
         private TeamFilter $teamFilter,
+        private Assignment $assignment,
     ) {}
 
     /**
@@ -212,11 +213,11 @@ class MetricService
             return null;
         }
 
-        $defs = $this->entityManager->getDefs()->getEntity($entityType);
-
+        // As EspoCRM's "Only my": several assigned users first, since enabling them in the Entity
+        // Manager disables the single assigned user.
         $attribute = match (true) {
-            $defs->hasAttribute('assignedUserId') && $this->acl->checkField($entityType, 'assignedUser') => 'assignedUserId',
-            $defs->hasRelation('assignedUsers') && $this->acl->checkField($entityType, 'assignedUsers') => 'assignedUsers',
+            $this->assignment->hasAssignedUsers($entityType) && $this->acl->checkField($entityType, 'assignedUsers') => 'assignedUsers',
+            $this->assignment->hasAssignedUser($entityType) && $this->acl->checkField($entityType, 'assignedUser') => 'assignedUserId',
             default => null,
         };
 

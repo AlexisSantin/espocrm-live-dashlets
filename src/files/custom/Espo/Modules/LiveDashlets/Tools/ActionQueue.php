@@ -89,6 +89,7 @@ class ActionQueue
         private EntityManager $entityManager,
         private SelectBuilderFactory $selectBuilderFactory,
         private PeriodResolver $periodResolver,
+        private Assignment $assignment,
     ) {
         $this->utc = new DateTimeZone('UTC');
     }
@@ -381,7 +382,8 @@ class ActionQueue
             'date' => $local->format('Y-m-d'),
             'label' => $type === 'Email' ? $entity->get('name') : $this->taskTitle($entity),
             'note' => $this->noteOf($entity, 180),
-            'author' => $entity->hasAttribute('assignedUserName') ? $entity->get('assignedUserName') : null,
+            // Only through a field the user may read; with several assigned users, the first.
+            'author' => array_values($this->assignment->assignees($entity))[0] ?? null,
             'link' => ['type' => $type, 'id' => $entity->getId()],
         ];
     }

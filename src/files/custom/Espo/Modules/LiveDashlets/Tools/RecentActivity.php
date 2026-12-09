@@ -88,6 +88,7 @@ class RecentActivity
         private SelectBuilderFactory $selectBuilderFactory,
         private PeriodResolver $periodResolver,
         private TeamFilter $teamFilter,
+        private Assignment $assignment,
     ) {
         $this->utc = new DateTimeZone('UTC');
     }
@@ -661,6 +662,8 @@ class RecentActivity
             return [];
         }
 
+        $query = $this->query($type);
+
         if ($this->actorIds !== null) {
             $fields = $this->readableActorFields($type);
 
@@ -669,10 +672,23 @@ class RecentActivity
                 return [];
             }
 
-            $where[] = ['OR' => array_map(fn ($field) => [$field . 'Id' => $this->actorIds], $fields)];
+            $or = [];
+
+            foreach ($fields as $field) {
+                if ($field === 'assignedUsers') {
+                    $query->distinct()->leftJoin('assignedUsers', 'liveDashletsActor');
+                    $or[] = ['liveDashletsActor.id' => $this->actorIds];
+
+                    continue;
+                }
+
+                $or[] = [$field . 'Id' => $this->actorIds];
+            }
+
+            $where[] = ['OR' => $or];
         }
 
-        return $this->fetch($type, $this->query($type)->where($where)->order([[$orderBy, 'DESC']]), self::FETCH_LIMIT);
+        return $this->fetch($type, $query->where($where)->order([[$orderBy, 'DESC']]), self::FETCH_LIMIT);
     }
 
     /**
@@ -680,10 +696,24 @@ class RecentActivity
      */
     private function readableActorFields(string $type): array
     {
-        return array_values(array_filter(
-            self::ACTOR_FIELDS[$type] ?? [],
-            fn ($field) => $this->hasAttribute($type, $field . 'Id') && $this->acl->checkField($type, $field)
-        ));
+        $fields = [];
+
+        foreach (self::ACTOR_FIELDS[$type] ?? [] as $field) {
+            // Several assigned users take the place of the single one.
+            if ($field === 'assignedUser' && $this->assignment->hasAssignedUsers($type)) {
+                if ($this->acl->checkField($type, 'assignedUsers')) {
+                    $fields[] = 'assignedUsers';
+                }
+
+                continue;
+            }
+
+            if ($this->hasAttribute($type, $field . 'Id') && $this->acl->checkField($type, $field)) {
+                $fields[] = $field;
+            }
+        }
+
+        return $fields;
     }
 
     /**
@@ -692,6 +722,16 @@ class RecentActivity
     private function actorOf(Entity $entity): array
     {
         foreach ($this->readableActorFields($entity->getEntityType()) as $field) {
+            if ($field === 'assignedUsers') {
+                foreach ($this->assignment->assignees($entity) as $id => $name) {
+                    if ($this->actorIds === null || in_array($id, $this->actorIds, true)) {
+                        return [$id, $name];
+                    }
+                }
+
+                continue;
+            }
+
             $id = $entity->get($field . 'Id');
 
             if ($id && ($this->actorIds === null || in_array($id, $this->actorIds, true))) {
