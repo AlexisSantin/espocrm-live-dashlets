@@ -22,11 +22,15 @@
 import DashboardView from 'views/dashboard';
 import {findTopPosition} from 'live-dashlets:helpers/grid-position';
 import {isNativeLook, watchLook} from 'live-dashlets:helpers/look';
+import {isEnabled} from 'live-dashlets:helpers/options';
 
 /**
  * The home dashboard, with a visible "Add" button that opens the gallery of ready-made
  * indicators. "Add Dashlet" in the dashboard menu opens the same gallery, which still links
  * to EspoCRM's full dashlet list.
+ *
+ * While an administrator has turned Live Dashlets off, the dashboard is EspoCRM's own: no "Add"
+ * button, and "Add Dashlet" opens EspoCRM's list, without the Live dashlets.
  */
 class LiveDashletsDashboardView extends DashboardView {
 
@@ -65,7 +69,12 @@ class LiveDashletsDashboardView extends DashboardView {
     addGalleryButton() {
         const group = this.element ? this.element.querySelector('.dashboard-buttons') : null;
 
-        if (!group || !this.canAdd() || this.element.querySelector('.live-dashlets-add')) {
+        if (
+            !group ||
+            !this.canAdd() ||
+            !isEnabled(this.getConfig()) ||
+            this.element.querySelector('.live-dashlets-add')
+        ) {
             return;
         }
 
@@ -96,6 +105,12 @@ class LiveDashletsDashboardView extends DashboardView {
     /** @private */
     openGallery() {
         if (!this.canAdd()) {
+            return;
+        }
+
+        if (!isEnabled(this.getConfig())) {
+            this.openNativeList();
+
             return;
         }
 
@@ -170,7 +185,7 @@ class LiveDashletsDashboardView extends DashboardView {
 
     /** @private */
     openNativeList() {
-        this.createView('addDashlet', 'views/modals/add-dashlet', {}, view => {
+        this.createView('addDashlet', 'live-dashlets:views/modals/add-dashlet', {}, view => {
             view.render();
 
             this.listenToOnce(view, 'add', name => this.addDashlet(name));

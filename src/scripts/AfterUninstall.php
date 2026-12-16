@@ -27,8 +27,9 @@ use Espo\Core\Utils\Config\ConfigWriter;
 use Espo\ORM\EntityManager;
 
 /**
- * Removes the dashboard template created at installation: its dashlets no longer exist.
- * Dashboards already deployed to users are theirs and are left as they are.
+ * Removes the settings of Administration → Live Dashlets added in 1.8, and the dashboard
+ * template created at installation: its dashlets no longer exist. Dashboards already deployed to
+ * users are theirs and are left as they are. The company's style and color stay, as before.
  *
  * Not called on upgrades (EspoCRM skips the uninstall "after" script of the replaced version).
  */
@@ -36,9 +37,18 @@ class AfterUninstall
 {
     private const CONFIG_KEY = 'liveDashletsTemplateId';
 
+    /** The settings of Administration → Live Dashlets added in 1.8. */
+    private const SETTING_LIST = [
+        'liveDashletsEnabled',
+        'liveDashletsStyleUserEditable',
+        'liveDashletsColorUserEditable',
+    ];
+
     public function run(Container $container): void
     {
         $config = $container->getByClass(Config::class);
+
+        $this->removeSettings($container);
 
         if (!$config->has(self::CONFIG_KEY)) {
             return;
@@ -56,6 +66,17 @@ class AfterUninstall
         $configWriter = $container->getByClass(InjectableFactory::class)->create(ConfigWriter::class);
 
         $configWriter->remove(self::CONFIG_KEY);
+        $configWriter->save();
+    }
+
+    private function removeSettings(Container $container): void
+    {
+        $configWriter = $container->getByClass(InjectableFactory::class)->create(ConfigWriter::class);
+
+        foreach (self::SETTING_LIST as $name) {
+            $configWriter->remove($name);
+        }
+
         $configWriter->save();
     }
 }

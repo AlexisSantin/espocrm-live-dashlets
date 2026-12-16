@@ -1,0 +1,35 @@
+[
+    {
+        "label": "Activation",
+        "rows": [
+            [
+                {
+                    "name": "liveDashletsEnabled"
+                },
+                false
+            ]
+        ]
+    },
+    {
+        "name": "liveDashletsOptions",
+        "label": "Options",
+        "rows": [
+            [
+                {
+                    "name": "liveDashletsStyle"
+                },
+                {
+                    "name": "liveDashletsStyleUserEditable"
+                }
+            ],
+            [
+                {
+                    "name": "liveDashletsColor"
+                },
+                {
+                    "name": "liveDashletsColorUserEditable"
+                }
+            ]
+        ]
+    }
+]

@@ -130,7 +130,7 @@ The top of the **+ Add** window sets the style and the color of every Live dashl
 - **Big figure** lets the number fill the tile in a narrow font, with the change beside it and the comparison below; a goal reads as 20 segments. Its font ships with the extension (Barlow Condensed, SIL Open Font License), so nothing is loaded from outside EspoCRM.
 - **Highlight**, in a tile's options, fills that one tile with color. Keep it for one headline figure per dashboard.
 
-An administrator makes the current choice the company's with **Apply to the whole company**. Each user can choose another one for their own dashboard, and go back to the company's at any time.
+An administrator makes the current choice the company's with **Apply to the whole company**, or sets it in **Administration → Customization → Live Dashlets**. Each user can choose another one for their own dashboard, at the top of the **+ Add** window or in **Preferences → User Interface**, and go back to the company's at any time. The administrator decides whether users may choose (see [Administration](#administration)).
 
 Green, amber and red keep their meaning on every style: they are left to trends and statuses.
 
@@ -174,6 +174,28 @@ Nothing is imposed on anyone until you deploy.
 - **Currencies.** Amounts are added up in the default currency, like EspoCRM's own charts, and displayed with the system's currency format and separators.
 - **Languages.** English and French.
 
+## Administration
+
+**Administration → Customization → Live Dashlets** has two panels.
+
+**Activation.** **Enable Live Dashlets** turns everything on or off. When off:
+
+- the gallery and the **+ Add** button go, and **Add Dashlet** opens EspoCRM's own list, without the Live dashlets (on the dashboard, in Preferences, in Administration and in dashboard templates);
+- the Live tiles already on dashboards stay where they are and say that Live Dashlets is turned off by the administrator; the server no longer computes their figures;
+- the options leave the users' Preferences.
+
+Dashboards are kept: turning Live Dashlets on again brings every tile back as it was.
+
+**Options**, shown while Live Dashlets is on: the company's **Tile style** and **Tile color**, each with a **Users can change it** box. When users can change an option, they find it in **Preferences → User Interface** and at the top of the **+ Add** window. A user follows the company's value until they choose another one: only a choice that differs from it is stored, so a later change by the administrator reaches everyone who had not chosen otherwise. When the box is unticked, the company's value applies to everyone and the choice leaves Preferences and the window. The team a user of several teams looks at stays their own choice.
+
+| Setting | Key | Default |
+|---|---|---|
+| Enable Live Dashlets | `liveDashletsEnabled` | `true` |
+| Tile style | `liveDashletsStyle` | `native` (EspoCRM) |
+| Users can change it | `liveDashletsStyleUserEditable` | `true` |
+| Tile color | `liveDashletsColor` | `primary` |
+| Users can change it | `liveDashletsColorUserEditable` | `true` |
+
 ## Permissions and privacy
 
 - Next Actions lists the user's own records through the same strict access control. Its buttons call EspoCRM's standard API, and they only appear when the user is allowed to act: no phone number without read access to the field, no call button without the right to create or edit calls.
@@ -183,13 +205,13 @@ Nothing is imposed on anyone until you deploy.
 
 ## Installation
 
-1. Download `live-dashlets-1.6.1.zip` from the [latest release](../../releases/latest).
+1. Download `live-dashlets-1.8.0.zip` from the [latest release](../../releases/latest).
 2. In EspoCRM, go to **Administration → Extensions**, upload the ZIP and click **Install**.
 3. Optional: in **Administration → Dashboard Templates**, open **Live dashboard**, adjust the goal targets and deploy it, to chosen users or with **Deploy to Everyone**.
 
 Requirements: EspoCRM 10.0.3 or later, PHP 8.3 or later. Tested on EspoCRM 10.0.3 and 10.0.11.
 
-To update, install the new ZIP over the old one. To uninstall, go to **Administration → Extensions**: the template is removed, and dashboards already deployed keep working (EspoCRM skips dashlets that no longer exist).
+To update, install the new ZIP over the old one. Updating to 1.8.0 adds the settings above, Live Dashlets on and users free to choose, so nothing changes for anyone. To uninstall, go to **Administration → Extensions**: the template and the settings added in 1.8.0 are removed, and dashboards already deployed keep working (EspoCRM skips dashlets that no longer exist).
 
 ## Adding your own ready-made indicators
 

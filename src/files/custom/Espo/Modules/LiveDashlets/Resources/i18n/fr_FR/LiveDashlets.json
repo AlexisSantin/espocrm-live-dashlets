@@ -61,7 +61,8 @@
         "customKpi": "Choisissez vous-même l'entité, le filtre et la période.",
         "customGoal": "Fixez votre propre cible sur n'importe quel chiffre.",
         "nativeDashlets": "Flux, calendrier, listes, graphiques…",
-        "previewOnly": "Aperçu : les actions ne sont pas exécutées dans un modèle de tableau de bord."
+        "previewOnly": "Aperçu : les actions ne sont pas exécutées dans un modèle de tableau de bord.",
+        "turnedOff": "Live Dashlets est désactivé par l’administrateur."
     },
     "presets": {
         "newLeads": "Nouveaux leads",

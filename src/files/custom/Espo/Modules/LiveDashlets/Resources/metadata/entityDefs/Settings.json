@@ -1,5 +1,10 @@
 {
     "fields": {
+        "liveDashletsEnabled": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
         "liveDashletsStyle": {
             "type": "enum",
             "options": [
@@ -8,7 +13,13 @@
                 "outline",
                 "big"
             ],
-            "default": "native"
+            "default": "native",
+            "tooltip": true
+        },
+        "liveDashletsStyleUserEditable": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
         },
         "liveDashletsColor": {
             "type": "enum",
@@ -20,7 +31,16 @@
                 "danger",
                 "default"
             ],
-            "default": "primary"
+            "default": "primary",
+            "tooltip": true
+        },
+        "liveDashletsColorUserEditable": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "dashboardLayout": {
+            "view": "live-dashlets:views/fields/dashboard-layout"
         }
     }
 }

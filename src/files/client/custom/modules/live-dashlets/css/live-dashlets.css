@@ -124,6 +124,11 @@ body .dashlet.live-dashlet-style-solid > .panel-heading .btn.menu-button .fas {
    content adapts to it through container queries (end of the section).
    --------------------------------------------------------------------------------------------- */
 
+/* A Live tile while an administrator has turned Live Dashlets off (helpers/turned-off.js). */
+.live-dashlets-off {
+    padding: var(--panel-padding, 14px);
+}
+
 .live-dashlet {
     position: relative;
     height: 100%;

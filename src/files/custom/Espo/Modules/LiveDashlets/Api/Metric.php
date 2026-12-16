@@ -28,6 +28,7 @@ use Espo\Core\Api\Response;
 use Espo\Core\Api\ResponseComposer;
 use Espo\Core\Exceptions\BadRequest;
 use Espo\Core\Exceptions\Forbidden;
+use Espo\Core\Utils\Config;
 use Espo\Modules\LiveDashlets\Tools\MetricService;
 use Espo\Modules\LiveDashlets\Tools\PeriodResolver;
 
@@ -38,6 +39,7 @@ class Metric implements Action
 {
     public function __construct(
         private MetricService $service,
+        private Config $config,
     ) {}
 
     /**
@@ -46,6 +48,11 @@ class Metric implements Action
      */
     public function process(Request $request): Response
     {
+        // Turned off by an administrator.
+        if ($this->config->get('liveDashletsEnabled') === false) {
+            throw new Forbidden();
+        }
+
         $params = $request->getQueryParams();
 
         $boolFilterList = $params['boolFilterList'] ?? [];

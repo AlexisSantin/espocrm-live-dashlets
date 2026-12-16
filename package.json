@@ -1,6 +1,6 @@
 {
   "name": "espocrm-ext-live-dashlets",
-  "version": "1.7.3",
+  "version": "1.8.0",
   "description": "Live Dashlets: KPI and goal dashlets for EspoCRM, added in one click, permission-aware.",
   "scripts": {
     "copy": "node build --copy",
@@ -9,7 +9,8 @@
     "extension": "node build --extension",
     "clear-cache": "docker compose -f ../compose.yaml exec -T web php clear_cache.php",
     "rebuild": "node build --rebuild",
-    "all": "node build --all"
+    "all": "node build --all",
+    "test": "node --test tests/*.test.js"
   },
   "type": "module",
   "author": "Alexis SANTIN",

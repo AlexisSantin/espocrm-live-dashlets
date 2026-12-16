@@ -22,6 +22,7 @@
 import BaseFieldView from 'views/fields/base';
 import GridStack from 'gridstack';
 import {findTopPosition} from 'live-dashlets:helpers/grid-position';
+import {isEnabled} from 'live-dashlets:helpers/options';
 
 const WIDTH_MULTIPLIER = 3;
 const HEIGHT_MULTIPLIER = 4;
@@ -126,7 +127,8 @@ class LiveDashletsTemplateLayoutFieldView extends BaseFieldView {
         this.addActionHandler('removeDashlet', (e, target) => this.removeDashlet(target.dataset.id));
         this.addActionHandler('editDashlet', (e, target) => this.editDashlet(target.dataset.id, target.dataset.name));
         this.addActionHandler('editTabs', () => this.editTabs());
-        this.addActionHandler('liveTemplateAdd', () => this.openGallery());
+        // Live Dashlets turned off: EspoCRM's list, without the Live dashlets.
+        this.addActionHandler('liveTemplateAdd', () => isEnabled(this.getConfig()) ? this.openGallery() : this.openNativeList());
 
         /** @type {string[]} */
         this.dashletIdList = [];
@@ -590,7 +592,7 @@ class LiveDashletsTemplateLayoutFieldView extends BaseFieldView {
 
     /** @private */
     openNativeList() {
-        this.createView('addDashlet', 'views/modals/add-dashlet', {
+        this.createView('addDashlet', 'live-dashlets:views/modals/add-dashlet', {
             parentType: this.model.entityType,
         }, view => {
             view.render();

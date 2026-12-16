@@ -3,5 +3,25 @@
         "liveDashletsStyle": "Live Dashlets tile style",
         "liveDashletsColor": "Live Dashlets tile color",
         "liveDashletsTeam": "Live Dashlets team"
+    },
+    "tooltips": {
+        "liveDashletsStyle": "The style of every Live tile on your dashboard. Until you change it, this follows the administrator's setting.",
+        "liveDashletsColor": "The color of every Live tile on your dashboard. Until you change it, this follows the administrator's setting."
+    },
+    "options": {
+        "liveDashletsStyle": {
+            "native": "EspoCRM",
+            "minimal": "Minimal",
+            "outline": "Outline",
+            "big": "Big figure"
+        },
+        "liveDashletsColor": {
+            "primary": "Primary",
+            "info": "Purple",
+            "success": "Green",
+            "warning": "Orange",
+            "danger": "Red",
+            "default": "Gray"
+        }
     }
 }

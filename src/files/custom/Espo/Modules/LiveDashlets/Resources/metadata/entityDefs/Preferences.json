@@ -9,7 +9,9 @@
                 "outline",
                 "big"
             ],
-            "default": ""
+            "default": "",
+            "view": "live-dashlets:views/preferences/fields/enum-option",
+            "tooltip": true
         },
         "liveDashletsColor": {
             "type": "enum",
@@ -22,12 +24,17 @@
                 "danger",
                 "default"
             ],
-            "default": ""
+            "default": "",
+            "view": "live-dashlets:views/preferences/fields/enum-option",
+            "tooltip": true
         },
         "liveDashletsTeam": {
             "type": "varchar",
             "maxLength": 64,
             "default": ""
+        },
+        "dashboardLayout": {
+            "view": "live-dashlets:views/fields/dashboard-layout"
         }
     }
 }

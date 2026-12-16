@@ -3,5 +3,25 @@
         "liveDashletsStyle": "Style des tuiles Live Dashlets",
         "liveDashletsColor": "Couleur des tuiles Live Dashlets",
         "liveDashletsTeam": "Équipe Live Dashlets"
+    },
+    "tooltips": {
+        "liveDashletsStyle": "Le style de toutes les tuiles Live de votre tableau de bord. Tant que vous ne le changez pas, ce réglage suit celui de l’administrateur.",
+        "liveDashletsColor": "La couleur de toutes les tuiles Live de votre tableau de bord. Tant que vous ne le changez pas, ce réglage suit celui de l’administrateur."
+    },
+    "options": {
+        "liveDashletsStyle": {
+            "native": "EspoCRM",
+            "minimal": "Épuré",
+            "outline": "Contour",
+            "big": "Grand chiffre"
+        },
+        "liveDashletsColor": {
+            "primary": "Principale",
+            "info": "Violet",
+            "success": "Vert",
+            "warning": "Orange",
+            "danger": "Rouge",
+            "default": "Gris"
+        }
     }
 }

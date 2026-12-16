@@ -1,6 +1,36 @@
 {
+    "labels": {
+        "Activation": "Activation",
+        "Options": "Options"
+    },
     "fields": {
-        "liveDashletsStyle": "Live Dashlets style",
-        "liveDashletsColor": "Live Dashlets color"
+        "liveDashletsEnabled": "Enable Live Dashlets",
+        "liveDashletsStyle": "Tile style",
+        "liveDashletsStyleUserEditable": "Users can change it",
+        "liveDashletsColor": "Tile color",
+        "liveDashletsColorUserEditable": "Users can change it"
+    },
+    "tooltips": {
+        "liveDashletsEnabled": "When off, the gallery and the + Add button go, the Live dashlets are no longer offered when adding a dashlet, and the tiles already on dashboards say that Live Dashlets is turned off. Dashboards are kept: turning it on again brings everything back. The options also leave the users' Preferences.",
+        "liveDashletsStyle": "The style of every Live tile. This value applies to every user who has not chosen another one.",
+        "liveDashletsStyleUserEditable": "Shows the option in each user's Preferences (User Interface) and in the gallery. A user who has not chosen follows your value, even after you change it. When unticked, your value applies to everyone.",
+        "liveDashletsColor": "The color of every Live tile. This value applies to every user who has not chosen another one.",
+        "liveDashletsColorUserEditable": "Shows the option in each user's Preferences (User Interface) and in the gallery. A user who has not chosen follows your value, even after you change it. When unticked, your value applies to everyone."
+    },
+    "options": {
+        "liveDashletsStyle": {
+            "native": "EspoCRM",
+            "minimal": "Minimal",
+            "outline": "Outline",
+            "big": "Big figure"
+        },
+        "liveDashletsColor": {
+            "primary": "Primary",
+            "info": "Purple",
+            "success": "Green",
+            "warning": "Orange",
+            "danger": "Red",
+            "default": "Gray"
+        }
     }
 }

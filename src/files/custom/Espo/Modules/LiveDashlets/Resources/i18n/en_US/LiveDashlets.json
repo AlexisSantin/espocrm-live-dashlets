@@ -61,7 +61,8 @@
         "customKpi": "Pick the entity, the filter and the period yourself.",
         "customGoal": "Set your own target on any figure.",
         "nativeDashlets": "Stream, calendar, lists, charts…",
-        "previewOnly": "Preview: actions are not carried out in a dashboard template."
+        "previewOnly": "Preview: actions are not carried out in a dashboard template.",
+        "turnedOff": "Live Dashlets is turned off by the administrator."
     },
     "presets": {
         "newLeads": "New leads",

@@ -20,11 +20,13 @@
  ************************************************************************/
 
 import {getCompanyLook, getLook, getTeamFilter, getUserTeams, LOOK_COLORS, LOOK_STYLES} from 'live-dashlets:helpers/look';
+import {COLOR, STYLE, isUserEditable} from 'live-dashlets:helpers/options';
 import {createSegmented} from 'live-dashlets:helpers/segmented';
 
 /**
  * The choice of the style and the color of every Live dashlet, shown at the top of the gallery.
- * A click applies at once; an administrator can make it the company's.
+ * A click applies at once; an administrator can make it the company's. Only what the
+ * administrator lets users change is offered; with nothing to choose, the line is hidden.
  */
 class LiveDashletsLookPicker {
 
@@ -75,6 +77,9 @@ class LiveDashletsLookPicker {
         const colorNames = this.t('colors');
 
         const native = look.style === 'native';
+        const config = this.view.getConfig();
+        const canStyle = isUserEditable(config, STYLE);
+        const canColor = isUserEditable(config, COLOR);
 
         root.className = `live-look live-dashlet-accent-${look.color}` + (native ? ' live-dashlet-look-native' : '');
 
@@ -118,8 +123,16 @@ class LiveDashletsLookPicker {
             this.foot = this.make('div', 'live-look-foot');
             this.teamControl = this.createTeamControl(native);
 
-            root.replaceChildren(this.styleControl, this.colors, ...(this.teamControl ? [this.teamControl] : []), this.foot);
+            root.replaceChildren(
+                ...(canStyle ? [this.styleControl] : []),
+                ...(canColor ? [this.colors] : []),
+                ...(this.teamControl ? [this.teamControl] : []),
+                ...(canStyle || canColor ? [this.foot] : [])
+            );
         }
+
+        // Nothing to choose: the line is hidden (its class sets a display of its own).
+        root.style.display = !canStyle && !canColor && !this.teamControl ? 'none' : '';
 
         if (this.teamControl) {
             const team = getTeamFilter(this.view)?.id || '';

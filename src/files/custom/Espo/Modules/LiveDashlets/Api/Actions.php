@@ -27,6 +27,7 @@ use Espo\Core\Api\Request;
 use Espo\Core\Api\Response;
 use Espo\Core\Api\ResponseComposer;
 use Espo\Core\Exceptions\Forbidden;
+use Espo\Core\Utils\Config;
 use Espo\Entities\User;
 use Espo\Modules\LiveDashlets\Tools\ActionQueue;
 
@@ -40,6 +41,7 @@ class Actions implements Action
     public function __construct(
         private ActionQueue $actionQueue,
         private User $user,
+        private Config $config,
     ) {}
 
     /**
@@ -47,7 +49,8 @@ class Actions implements Action
      */
     public function process(Request $request): Response
     {
-        if ($this->user->isPortal()) {
+        // Portal users, and everyone while an administrator has turned Live Dashlets off.
+        if ($this->user->isPortal() || $this->config->get('liveDashletsEnabled') === false) {
             throw new Forbidden();
         }
 

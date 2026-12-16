@@ -19,20 +19,23 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  ************************************************************************/
 
+import {COLOR, COLOR_VALUES, STYLE, STYLE_VALUES, getDefault, getValue, hasOwnValue} from 'live-dashlets:helpers/options';
+
 /**
  * One look for every tile: a style and a color chosen for the whole dashboard. The company's
- * choice is a setting, a user's own choice a preference; an empty preference follows the company.
+ * choice is a setting, a user's own choice a preference, used only while the administrator lets
+ * users choose (see `options.js`); an empty preference follows the company.
  * A tile can only be highlighted, in a solid color.
  *
  * The EspoCRM style, the default, uses EspoCRM's own components: its buttons, labels and
  * checkboxes, small grey icons, figures a little larger than the text.
  */
 
-export const LOOK_STYLES = ['native', 'minimal', 'outline', 'big'];
+export const LOOK_STYLES = STYLE_VALUES;
 
-export const DEFAULT_STYLE = 'native';
+export const DEFAULT_STYLE = STYLE_VALUES[0];
 
-export const LOOK_COLORS = ['primary', 'info', 'success', 'warning', 'danger', 'default'];
+export const LOOK_COLORS = COLOR_VALUES;
 
 /** The change events that call for drawing the tiles again. */
 export const LOOK_EVENTS = 'change:liveDashletsStyle change:liveDashletsColor change:liveDashletsTeam';
@@ -67,33 +70,32 @@ export function getTeamFilter(view) {
     return getUserTeams(view).find(team => team.id === id) || null;
 }
 
-const pick = (value, list, fallback) => list.includes(value) ? value : fallback;
-
 /**
  * @param {import('models/settings').default} config
  * @return {{style: string, color: string}}
  */
 export function getCompanyLook(config) {
     return {
-        style: pick(config.get('liveDashletsStyle'), LOOK_STYLES, DEFAULT_STYLE),
-        color: pick(config.get('liveDashletsColor'), LOOK_COLORS, 'primary'),
+        style: getDefault(config, STYLE),
+        color: getDefault(config, COLOR),
     };
 }
 
 /**
+ * The look of the user's tiles: their own style and color where the administrator lets users
+ * choose, else the company's.
+ *
  * @param {import('view').default} view
  * @return {{style: string, color: string, personal: boolean}}
  */
 export function getLook(view) {
     const preferences = view.getPreferences();
-    const company = getCompanyLook(view.getConfig());
-    const style = preferences.get('liveDashletsStyle');
-    const color = preferences.get('liveDashletsColor');
+    const config = view.getConfig();
 
     return {
-        style: pick(style, LOOK_STYLES, company.style),
-        color: pick(color, LOOK_COLORS, company.color),
-        personal: LOOK_STYLES.includes(style) || LOOK_COLORS.includes(color),
+        style: getValue(config, preferences, STYLE),
+        color: getValue(config, preferences, COLOR),
+        personal: hasOwnValue(config, preferences, STYLE) || hasOwnValue(config, preferences, COLOR),
     };
 }
 

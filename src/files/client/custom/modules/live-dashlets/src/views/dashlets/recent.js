@@ -21,6 +21,7 @@
 
 import BaseDashletView from 'views/dashlets/abstract/base';
 import LiveDashletsFormatter from 'live-dashlets:helpers/formatter';
+import {showsTurnedOff} from 'live-dashlets:helpers/turned-off';
 import {applyLookToPanel, getTeamFilter, isNativeLook, TEAM_EVENT, watchLook} from 'live-dashlets:helpers/look';
 import {createSegmented} from 'live-dashlets:helpers/segmented';
 
@@ -222,6 +223,11 @@ class LiveDashletsRecentView extends BaseDashletView {
 
     /** @private */
     load() {
+        // Turned off by an administrator: the tile says so and loads nothing.
+        if (showsTurnedOff(this)) {
+            return;
+        }
+
         const container = this.getContainer();
 
         if (!container) {

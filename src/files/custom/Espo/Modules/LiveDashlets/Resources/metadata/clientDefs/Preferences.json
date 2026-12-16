@@ -1,0 +1,8 @@
+{
+    "viewSetupHandlers": {
+        "record/edit": [
+            "__APPEND__",
+            "live-dashlets:handlers/preferences-edit"
+        ]
+    }
+}

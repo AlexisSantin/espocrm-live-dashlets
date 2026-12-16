@@ -1,6 +1,36 @@
 {
+    "labels": {
+        "Activation": "Activation",
+        "Options": "Options"
+    },
     "fields": {
-        "liveDashletsStyle": "Style Live Dashlets",
-        "liveDashletsColor": "Couleur Live Dashlets"
+        "liveDashletsEnabled": "Activer Live Dashlets",
+        "liveDashletsStyle": "Style des tuiles",
+        "liveDashletsStyleUserEditable": "Modifiable par les utilisateurs",
+        "liveDashletsColor": "Couleur des tuiles",
+        "liveDashletsColorUserEditable": "Modifiable par les utilisateurs"
+    },
+    "tooltips": {
+        "liveDashletsEnabled": "Désactivé, la galerie et le bouton + Ajouter disparaissent, les dashlets Live ne sont plus proposés à l’ajout d’un dashlet, et les tuiles déjà placées indiquent que Live Dashlets est désactivé. Les tableaux de bord sont conservés : réactiver remet tout comme avant. Les options disparaissent aussi des Préférences des utilisateurs.",
+        "liveDashletsStyle": "Le style de toutes les tuiles Live. Cette valeur s’applique à tous les utilisateurs qui n’en ont pas choisi une autre.",
+        "liveDashletsStyleUserEditable": "Affiche l’option dans les Préférences de chaque utilisateur (Interface utilisateur) et dans la galerie. Un utilisateur qui n’a pas choisi suit votre valeur, même après un changement. Décoché, votre valeur s’applique à tout le monde.",
+        "liveDashletsColor": "La couleur de toutes les tuiles Live. Cette valeur s’applique à tous les utilisateurs qui n’en ont pas choisi une autre.",
+        "liveDashletsColorUserEditable": "Affiche l’option dans les Préférences de chaque utilisateur (Interface utilisateur) et dans la galerie. Un utilisateur qui n’a pas choisi suit votre valeur, même après un changement. Décoché, votre valeur s’applique à tout le monde."
+    },
+    "options": {
+        "liveDashletsStyle": {
+            "native": "EspoCRM",
+            "minimal": "Épuré",
+            "outline": "Contour",
+            "big": "Grand chiffre"
+        },
+        "liveDashletsColor": {
+            "primary": "Principale",
+            "info": "Violet",
+            "success": "Vert",
+            "warning": "Orange",
+            "danger": "Rouge",
+            "default": "Gris"
+        }
     }
 }

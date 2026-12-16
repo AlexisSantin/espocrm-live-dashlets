@@ -1,0 +1,11 @@
+{
+    "labels": {
+        "Live Dashlets": "Live Dashlets"
+    },
+    "descriptions": {
+        "liveDashlets": "Activer ou désactiver Live Dashlets, choisir le style et la couleur des tuiles de l’entreprise, et si les utilisateurs peuvent choisir les leurs."
+    },
+    "keywords": {
+        "liveDashlets": "live,dashlets,tableau de bord,indicateur,objectif,style,couleur"
+    }
+}

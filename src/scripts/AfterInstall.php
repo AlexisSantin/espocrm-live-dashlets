@@ -44,9 +44,21 @@ class AfterInstall
 {
     private const CONFIG_KEY = 'liveDashletsTemplateId';
 
+    /**
+     * The settings of Administration → Live Dashlets that are missing, with their values: on, as
+     * before 1.8. The company's style and color keep their own defaults.
+     */
+    private const SETTING_DEFAULTS = [
+        'liveDashletsEnabled' => true,
+        'liveDashletsStyleUserEditable' => true,
+        'liveDashletsColorUserEditable' => true,
+    ];
+
     public function run(Container $container): void
     {
         $config = $container->getByClass(Config::class);
+
+        $this->addMissingSettings($container, $config);
 
         $entityManager = $container->getByClass(EntityManager::class);
 
@@ -232,5 +244,23 @@ class AfterInstall
     private function newTabId(): string
     {
         return 'live' . bin2hex(random_bytes(5));
+    }
+
+    private function addMissingSettings(Container $container, Config $config): void
+    {
+        $values = array_filter(
+            self::SETTING_DEFAULTS,
+            fn (string $name) => !$config->has($name),
+            ARRAY_FILTER_USE_KEY
+        );
+
+        if (!$values) {
+            return;
+        }
+
+        $configWriter = $container->getByClass(InjectableFactory::class)->create(ConfigWriter::class);
+
+        $configWriter->setMultiple($values);
+        $configWriter->save();
     }
 }

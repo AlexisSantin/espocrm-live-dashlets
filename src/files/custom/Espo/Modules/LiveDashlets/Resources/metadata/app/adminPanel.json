@@ -1,0 +1,14 @@
+{
+    "customization": {
+        "itemList": [
+            "__APPEND__",
+            {
+                "url": "#Admin/liveDashlets",
+                "label": "Live Dashlets",
+                "iconClass": "fas fa-chart-line",
+                "description": "liveDashlets",
+                "recordView": "live-dashlets:views/admin/settings"
+            }
+        ]
+    }
+}
