@@ -61,6 +61,10 @@ export default class LiveDashletsPreferencesHandler {
 
                 view.detailLayout = layout;
                 view.gridLayout = null;
+                // EspoCRM fills these lists each time it builds the form, without emptying them:
+                // each extension that builds it again would add a copy of the tabs.
+                view.middlePanelDefs = {};
+                view.middlePanelDefsList = [];
                 view.createMiddleView();
 
                 return;
